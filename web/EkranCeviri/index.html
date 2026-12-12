@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card" id="card">
+  <div class="title" id="lang"></div>
+  <div class="langrow" id="langs">
+    <div class="sel" id="srcBox" data-which="src" tabindex="0">
+      <span class="sel-lab" id="srcLab"></span>
+      <span class="chev">▾</span>
+      <div class="menu" id="srcMenu" hidden></div>
+    </div>
+    <button type="button" class="swap" id="swap" title="Dilleri değiştir">⇄</button>
+    <div class="sel" id="tgtBox" data-which="tgt" tabindex="0">
+      <span class="sel-lab" id="tgtLab"></span>
+      <span class="chev">▾</span>
+      <div class="menu" id="tgtMenu" hidden></div>
+    </div>
+  </div>
+  <div class="orig" id="orig"></div>
+  <div class="trans" id="trans"></div>
+  <div class="btns" id="btns">
+    <button type="button" class="btn" id="bCopy">Kopyala</button>
+    <button type="button" class="btn" id="bCopyOrig">Orijinali kopyala</button>
+    <button type="button" class="btn" id="bSpeak">Sesli oku</button>
+    <button type="button" class="btn" id="bClose">Kapat</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

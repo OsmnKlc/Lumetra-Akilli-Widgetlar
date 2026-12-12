@@ -1,0 +1,70 @@
+
+/* ================= deniz camı (approved design language) ================= */
+:root{
+  --d-glass:rgba(6,20,40,.48); --d-glass-strong:rgba(6,18,36,.62);
+  --d-rim:rgba(160,220,255,.16); --d-rim-top:rgba(200,240,255,.22);
+  --d-div:rgba(160,210,255,.10); --d-fill:rgba(140,200,255,.08); --d-fill-h:rgba(140,200,255,.13);
+  --d-t1:#F1F7FB; --d-t2:rgba(225,238,248,.72); --d-t3:rgba(225,238,248,.48);
+  --d-blue:#5FC8FF; --d-mint:#3EE0C8; --d-amber:#FFC86B; --d-coral:#FF7E73; --d-violet:#A9B4FF;
+  --d-track:rgba(160,210,255,.12);
+}
+html,body{background:transparent!important}
+body{color:var(--d-t1)}
+/* card = glass, inset 8px from the (transparent) window on every side: shadow room */
+.card,.card.open{
+  margin:8px!important;width:calc(100% - 16px)!important;
+  background:var(--d-glass)!important;
+  border:0!important;border-radius:18px!important;
+  box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important;
+  overflow:hidden}
+.card.open{background:var(--d-glass-strong)!important;border-radius:22px!important}
+.card::before{background:linear-gradient(180deg,rgba(200,240,255,.05),transparent 30%)!important}
+/* text scale: primary / secondary / tertiary */
+.mut,.sub,.small,.lbl,.cap{color:var(--d-t3)}
+.stat,.line2,.ck,body{color:var(--d-t1)}
+.ico16,.ico14,.ico18,.ico,.gear,.chev,.shield{color:var(--d-t2)}
+/* inner surfaces: fills and hairlines in ice blue */
+.box,.vpn,.sect{background:rgba(120,190,255,.05)!important;border-color:var(--d-div)!important;box-shadow:inset 0 0 0 1px var(--d-div)}
+.box,.vpn{border:0!important}
+.sep,.tabs,.hr{border-color:var(--d-div)!important}
+.sep{background:var(--d-div)!important}
+.b,.mini,.pb,.seg button{background:var(--d-fill)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.10);color:var(--d-t1)!important}
+.b{border-radius:12px!important}
+.b:hover,.mini:hover,.pb:hover,.seg button:hover{background:var(--d-fill-h)!important}
+.b.on,.pb.acc,.seg button.on,.edone{background:linear-gradient(180deg,#5FE3D0,#2BB8C9)!important;color:#032228!important;box-shadow:none!important}
+.gear:hover,.gear.on{color:var(--d-blue)!important;background:var(--d-fill)!important}
+.chev:hover{color:var(--d-blue)!important}
+.tabs{display:flex;gap:4px;padding:3px;background:rgba(0,0,0,.18);border-radius:999px;border-bottom:0!important}
+.tabs button{border-radius:999px!important;border-bottom:0!important;margin-bottom:0!important;color:var(--d-t2)!important}
+.tabs button.on{background:rgba(95,200,255,.16)!important;color:var(--d-t1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.link,.linkbtn{color:var(--d-blue)!important}
+/* status colors only */
+.dot.ok{background:var(--d-mint)!important;box-shadow:0 0 6px rgba(62,224,200,.55)!important}
+.dot.warn{background:var(--d-amber)!important;box-shadow:0 0 6px rgba(255,200,107,.5)!important}
+.dot.bad{background:var(--d-coral)!important;box-shadow:0 0 6px rgba(255,126,115,.55)!important}
+.net .dn,.net .dn *{color:var(--d-blue)!important}
+.net .upc,.net .upc *{color:var(--d-amber)!important}
+.ov,.tip,.toast,.mbox{background:rgba(6,18,36,.94)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--d-rim)!important;color:var(--d-t1)!important}
+.ov input,.ov select,.mbox input,input,select{background:rgba(0,10,25,.30)!important;border-color:var(--d-div)!important;color:var(--d-t1)!important}
+.mi:hover{background:var(--d-fill)!important}
+.sw.on{background:var(--d-mint)!important}
+::-webkit-scrollbar-thumb{background:rgba(160,210,255,.22)!important}
+
+
+/* ---- open/expanded: near-opaque deniz navy, no outer shadows ---- */
+.card{transition:background-color 180ms ease,border-radius 180ms ease;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);overflow:hidden!important}
+.card.open{background:rgba(6,18,36,.94)!important;border-radius:22px!important;
+  backdrop-filter:blur(28px) saturate(140%)!important;-webkit-backdrop-filter:blur(28px) saturate(140%)!important;
+  --d-t2:rgba(235,245,255,.74);--d-t3:rgba(235,245,255,.74)}
+.card.open .mut,.card.open .sub,.card.open .small,.card.open .lbl,.card.open .cap,.card.open .note{color:rgba(235,245,255,.74)!important}
+.card.open .box,.card.open .sect,.card.open .vpn,.card.open .pill:not(.on){background:rgba(140,200,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.16)!important;border:0!important}
+/* no shadows anywhere behind the glass */
+.card,.card.open,.compact,body.expanded .full{box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important}
+.ov,.tip,.toast,.mbox{box-shadow:inset 0 0 0 1px var(--d-rim)!important}
+
+/* ===== 2026-12-04: expanded state fully opaque #081627 (designer), no backdrop blur; compact stays glassy ===== */
+.card.open{background:#081627!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card.open .box,.card.open .sect,.card.open .vpn,.card.open .pill:not(.on){background:#0F2236!important;box-shadow:inset 0 0 0 1px #1E3A55!important}
+/* popovers inside open state opaque too */
+.ov,.tip,.toast,.mbox{background:#081627!important}

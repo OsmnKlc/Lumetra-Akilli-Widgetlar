@@ -1,0 +1,6 @@
+/* Widget Paketi - Görünüm ayarları (tepsi menüsü > "Görünüm ayarları…").
+   Sayfaya yalnızca kullanıcı bir değeri değiştirince eklenir; kurallar html[data-wt-*] bayraklarına bağlı,
+   değişkenler (--wt-*) ThemeSync.cs tarafından yazılır. Ayar yoksa bu dosya hiçbir şeyi değiştirmez. */
+html[data-wt-solid] .card{background:var(--wt-solid)}
+html[data-wt-solid] .sel{background:var(--wt-solid2);border-color:var(--wt-bd)}
+html[data-wt-acc] .title{color:var(--wt-acc)}

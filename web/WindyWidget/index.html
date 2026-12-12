@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr" data-grow-anchor="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windy Widget</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deniz.css">
+<link rel="stylesheet" href="grow-windy.css">
+</head>
+<body>
+<div class="card" id="card">
+
+  <!-- collapsed 300×104 pill: sky + loc/temp/cond/feels/moon -->
+  <div class="compact" id="compact" title="Haritayı aç" data-sky="night" data-wx="cloud">
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <div class="band"></div>
+      <div class="clouds">
+        <span class="cld c1"></span>
+        <span class="cld c2"></span>
+        <span class="cld c3"></span>
+      </div>
+      <div class="precip rain"></div>
+      <div class="precip snow"></div>
+      <div class="haze"></div>
+      <div class="mist"></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="glass"></div>
+    <button class="gear" id="gear-s" title="Taşı / ayarlar" type="button">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="ui">
+      <div class="temp" id="s-temp">--°</div>
+      <div class="meta">
+        <div class="loc" id="s-loc">İstanbul</div>
+        <div class="cond" id="s-cond">—</div>
+        <div class="feels" id="s-feels">Hissedilen —°</div>
+        <div class="phase" id="s-phase">—</div>
+      </div>
+      <div class="astro-s">
+        <canvas id="moon-s" width="168" height="168" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- expanded 365×456 -->
+  <div class="full" id="full">
+    <header class="head" id="e-head">
+      <div class="loc">
+        <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
+        <span>İstanbul</span>
+        <button class="locrf" id="locrf" title="Konumu yenile" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+      </div>
+      <div class="now">
+        <span class="wicon" id="e-icon">⛅</span>
+        <span class="temp" id="e-temp">--°</span>
+        <span class="windtxt" id="e-wind">—</span>
+        <button class="xbtn" id="xbtn" title="Küçült" type="button">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button class="gear" id="gear-e" title="Taşı / boyutlandır" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="pills" id="pills">
+      <button data-ov="wind" class="pill" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>Rüzgâr</button>
+      <button data-ov="rain" class="pill" type="button">
+        <svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 7.5a3.75 3.75 0 0 1 .5 7.5M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg>Yağmur</button>
+      <button data-ov="temp" class="pill" type="button">
+        <svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v7"/></svg>Sıcaklık</button>
+      <button data-ov="waves" class="pill" type="button">
+        <svg viewBox="0 0 24 24"><path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 7c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg>Dalgalar</button>
+    </nav>
+
+    <div class="map">
+      <iframe id="map" name="windymap" title="Windy" allow="fullscreen"></iframe>
+    </div>
+
+    <section class="astro">
+      <div class="sunrow">
+        <div class="slbl r">
+          <span class="k">Doğuş</span>
+          <span class="v" id="e-rise">--:--</span>
+        </div>
+        <div class="arcbox">
+          <svg viewBox="0 0 200 36" preserveAspectRatio="xMidYMid meet">
+            <path d="M10 28 Q100 4 182 28" stroke="rgba(255,255,255,.14)" stroke-width="1.4" fill="none"/>
+            <path id="e-arcprog" d="M10 28 Q100 4 182 28" stroke="#e8c48a" stroke-width="1.55" fill="none" pathLength="100"/>
+            <g id="e-sun" transform="translate(10,28)">
+              <circle cx="0" cy="0" r="3.6" fill="#f3cc84" stroke="none"/>
+              <g stroke="#f3cc84" stroke-width="1.2" fill="none">
+                <path d="M0 -7.2v1.8M0 5.4v1.8M-7.2 0h1.8M5.4 0h1.8M-5.1 -5.1l1.3 1.3M3.8 3.8l1.3 1.3M-5.1 5.1l1.3-1.3M3.8 -3.8l1.3-1.3"/>
+              </g>
+            </g>
+          </svg>
+          <div class="daylen" id="e-daylen">—</div>
+        </div>
+        <div class="slbl l">
+          <span class="k">Batış</span>
+          <span class="v" id="e-set">--:--</span>
+        </div>
+      </div>
+      <div class="asep"></div>
+      <div class="moonrow">
+        <div class="mph">
+          <canvas id="moon-e" width="44" height="44" aria-hidden="true"></canvas>
+          <div class="mmeta">
+            <span class="mname" id="e-mname">—</span>
+            <span class="mpct" id="e-mpct">—</span>
+          </div>
+        </div>
+        <div class="mtimes">
+          <span title="Ay doğuşu">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+            <span id="e-mrise">--:--</span>
+          </span>
+          <span title="Ay batışı">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg>
+            <span id="e-mset">--:--</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tl" id="tl">
+      <button class="play" id="play" title="Oynat" type="button">
+        <svg id="playIco" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+      </button>
+      <div class="track" id="track">
+        <div class="days" id="days"></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="rail"><div class="prog" id="prog"></div></div>
+        <div class="knob" id="knob"><span id="knobTxt">--</span></div>
+        <div class="tip" id="tip"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span><a href="#" id="windyLink">Windy</a> · <span id="upd">güncelleniyor…</span></span>
+      <button class="refresh" id="refresh" title="Yenile" type="button">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div class="edit" id="edit">
+    <div class="ebox">
+      <div class="ehint" id="ehint">Sürükle: taşı</div>
+      <button class="edone" id="edone" type="button">✓ Tamam</button>
+    </div>
+    <i class="g gt expg" data-g="t"></i><i class="g gb expg" data-g="b"></i>
+    <i class="g gl expg" data-g="l"></i><i class="g gr expg" data-g="r"></i>
+    <i class="g gtl expg" data-g="tl"></i><i class="g gtr expg" data-g="tr"></i>
+    <i class="g gbl expg" data-g="bl"></i><i class="g gbr expg" data-g="br"></i>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="grow-windy.js"></script>
+</body>
+</html>

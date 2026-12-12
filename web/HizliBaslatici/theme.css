@@ -1,0 +1,12 @@
+/* Widget Paketi - Görünüm ayarları (tepsi menüsü > "Görünüm ayarları…").
+   Sayfaya yalnızca kullanıcı bir değeri değiştirince eklenir; kurallar html[data-wt-*] bayraklarına bağlı,
+   değişkenler (--wt-*) ThemeSync.cs tarafından yazılır. Ayar yoksa bu dosya hiçbir şeyi değiştirmez. */
+/* boşta duran bar (cam) */
+html[data-wt-glass] body.idle #pill{background:var(--wt-glass)!important}
+/* açık panel, menüler (opak) */
+html[data-wt-solid] body:not(.idle) #pill,html[data-wt-solid] body:not(.idle) #sheet,html[data-wt-solid] #ctx,html[data-wt-solid] #sctx{background:var(--wt-solid)!important;box-shadow:inset 0 0 0 1px var(--wt-bd)!important}
+html[data-wt-solid] body:not(.idle) .folder,html[data-wt-solid] body:not(.idle) .fold-open,html[data-wt-solid] body:not(.idle) .row,html[data-wt-solid] body:not(.idle) .pin,html[data-wt-solid] body:not(.idle) .tile,html[data-wt-solid] #hpv .hpv-m{background:var(--wt-solid2);box-shadow:inset 0 0 0 1px var(--wt-bd)}
+html[data-wt-solid] body:not(.idle) .row:hover,html[data-wt-solid] body:not(.idle) .pin:hover,html[data-wt-solid] body:not(.idle) .tile:hover,html[data-wt-solid] body:not(.idle) .folder:hover,
+html[data-wt-solid] body:not(.idle) .row.s,html[data-wt-solid] body:not(.idle) .pin.s,html[data-wt-solid] body:not(.idle) .tile.s{background:var(--wt-bd)}
+/* vurgu (başlatıcının kendi "Vurgu rengi" ayarının önüne geçer) */
+html[data-wt-acc]{--acc:var(--wt-acc)!important;--accR:var(--wt-accR)!important;--dz-mint:var(--wt-acc)}

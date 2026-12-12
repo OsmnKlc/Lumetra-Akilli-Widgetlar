@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr" data-grow-scroll=".drawer" data-grow-anchor="bl" data-grow-width="fixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deniz.css">
+<link rel="stylesheet" href="grow.css">
+</head>
+<body>
+<div class="card" id="card">
+  <div class="head">
+    <div class="ttl">
+      <svg class="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg>
+      <span>Sistem</span>
+    </div>
+    <div class="hr">
+      <svg class="shield hide" id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg>
+      <span class="bat" id="batwrap" title="">
+        <svg class="batico" viewBox="0 0 26 14"><rect x="1" y="1.5" width="21" height="11" rx="2.5"/><rect class="batnub" x="23" y="5" width="2" height="4" rx="1"/><rect id="batfill" class="batfill" x="3" y="3.5" width="17" height="7" rx="1.2"/></svg>
+        <span id="batpct">–%</span>
+        <svg class="bolt hide" id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>
+      </span>
+      <button class="gear" id="gear" title="Taşı / boyutlandır"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="rings">
+    <div class="ring" id="r-cpu" data-k="cpu"><svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="33"/><circle class="arc" cx="40" cy="40" r="33"/></svg>
+      <div class="rt"><div class="rl">CPU</div><div class="rv">–</div><div class="rs">–</div></div></div>
+    <div class="ring" id="r-gpu" data-k="gpu"><svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="33"/><circle class="arc" cx="40" cy="40" r="33"/></svg>
+      <div class="rt"><div class="rl">GPU</div><div class="rv">–</div><div class="rs">–</div></div><div class="rc hide" id="igpu" title="İşlemcideki dahili ekran kartının kullanımı. Halka ayrı ekran kartını gösterir."></div></div>
+    <div class="ring" id="r-ram" data-k="ram"><svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="33"/><circle class="arc" cx="40" cy="40" r="33"/></svg>
+      <div class="rt"><div class="rl">RAM</div><div class="rv">–</div><div class="rs">&nbsp;</div></div><div class="rc" id="ramc" title="RAM önbelleği (bekleme listesi): Windows'un hızlı açılış için RAM'de tuttuğu veriler. Temizle ile boşaltılır."></div></div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="btns">
+    <button class="b" id="b-fan" title="Fan modu: tıkla → Ofis / Oyun / Turbo / Turbo Fan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c-.6-2.6-.2-5.6 2.2-6.6 2.6-1 4.3 2.2 2.4 4.1-1.2 1.2-3 1.9-4.6 2.5zM13.6 12c2.6-.6 5.6-.2 6.6 2.2 1 2.6-2.2 4.3-4.1 2.4-1.2-1.2-1.9-3-2.5-4.6zM12 13.6c.6 2.6.2 5.6-2.2 6.6-2.6 1-4.3-2.2-2.4-4.1 1.2-1.2 3-1.9 4.6-2.5zM10.4 12c-2.6.6-5.6.2-6.6-2.2-1-2.6 2.2-4.3 4.1-2.4 1.2 1.2 1.9 3 2.5 4.6z"/></svg><span id="fanlbl">Fan</span></button>
+    <button class="b" id="b-game" title="Oyun Modu: Turbo fan + yüksek performans güç planı. Tekrar basınca eski ayarlara döner."><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 3.3a2.4 2.4 0 0 1-4.1 1.4L14.8 15H9.2l-1.7 1.9a2.4 2.4 0 0 1-4.1-1.4L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.2" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>Oyun</span></button>
+    <button class="b" id="b-clean" title="Tek tuşla RAM temizliği: RAM önbelleği (bekleme listesi), çalışma kümeleri, değiştirilmiş sayfalar ve sistem dosya önbelleği boşaltılır (RAMMap gibi). Dosya silmez; dosya temizliği Güvenlik ve Depolama widget'ında."><svg viewBox="0 0 24 24"><path d="M14.5 3.5l-3.2 7.2"/><path d="M8.2 10.2l6.3 2.8-1.1 2.5c-.9 2-2.4 3.6-4.3 4.6L7 21l-.3-1.8M8.2 10.2L5.8 15.6c-.6 1.4-1 2.9-1 4.4L5 21"/><path d="M9.6 14.3l-1.5 3.4M12 15.4l-1.3 2.9"/></svg><span>RAM Temizle</span></button>
+    <button class="b" id="b-timer" title="Kapatma zamanlayıcısı: seçtiğin süre dolunca bilgisayar kapanır"><svg viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M7.5 5.6A8 8 0 1 0 16.5 5.6"/><circle cx="17.5" cy="17.5" r="4.2" class="fillbg"/><path d="M17.5 15.6v2l1.3 1"/></svg><span id="timerlbl">Zamanlayıcı</span></button>
+  </div>
+
+  <button class="chev" id="chev" title="Daha fazla"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="drawer" id="drawer">
+    <div class="sep"></div>
+    <div class="disk"><div class="dl"><span><span id="diskn">C:</span> <span id="disk">–</span></span><span id="diskpct" class="mut"></span></div><div class="bar"><div id="diskbar"></div></div></div>
+    <div class="maxt">Bugün en yüksek: <b>CPU <span id="maxcpu">–</span>°</b><span id="maxg"> · <b>GPU <span id="maxgpu">–</span>°</b></span></div>
+    <div class="tgls">
+      <div class="tg" id="t-auto" data-tip="Fişe takılıyken Oyun Modu fanı + performans güç modu, pildeyken Ofis Modu (sessiz) fanı + pil tasarrufu kendiliğinden açılır. Fiş takılıp çıkarılınca devreye girer."><span class="sw"><i></i></span><span>Otomatik mod</span></div>
+      <div class="tg" id="t-charge" data-tip="Bazı dizüstü bilgisayarlar şarjı %80'de kendiliğinden durduramaz. Bu anahtar açıkken fiş takılıyken pil %80'e gelince widget öne çıkıp şarj aletini çıkarmanı hatırlatır."><span class="sw"><i></i></span><span>%80 şarj uyarısı</span></div>
+      <div class="tg" id="t-heat" data-tip="İşlemci 95°C ya da ekran kartı 87°C üstünde 10 saniye kalırsa uyarır ve fanı kendiliğinden Turbo'ya alır. Soğuyunca eski moda döner."><span class="sw"><i></i></span><span>Isı uyarısı</span></div>
+      <div class="hk mut" id="hk">Donan programı kapat: <b>Ctrl+Alt+K</b></div>
+    </div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <!-- overlays -->
+  <div class="spark" id="spark"><div class="sh" id="sparkt"></div><svg viewBox="0 0 200 50" preserveAspectRatio="none"><polyline id="sparkl" points=""/></svg><div class="sf" id="sparkf"></div></div>
+  <div class="ov" id="ov-procs"><div class="oh"><span id="procst">En çok kullananlar</span><button class="x" data-close="ov-procs">✕</button></div><div id="procsl" class="pl"></div></div>
+  <div class="ov" id="ov-confirm"><div class="oh"><span>Emin misin?</span></div><div class="ct" id="confirmt"></div><div class="row2"><button class="pb danger" id="confirm-yes">Kapat</button><button class="pb" id="confirm-no">Vazgeç</button></div></div>
+  <div class="ov" id="ov-timer"><div class="oh"><span>Kapatma zamanlayıcısı</span><button class="x" data-close="ov-timer">✕</button></div>
+    <div id="timer-active" class="hide"><div class="ct">Bilgisayar <b id="timer-left">–</b> sonra kapanacak.</div><div class="row2"><button class="pb danger" id="timer-cancel">İptal et</button></div></div>
+    <div id="timer-pick"><div class="grid4"><button class="pb" data-min="15">15 dk</button><button class="pb" data-min="30">30 dk</button><button class="pb" data-min="60">1 sa</button><button class="pb" data-min="120">2 sa</button></div>
+      <div class="custom"><span class="mut">Özel:</span><button class="pb sq" id="cm-minus">−</button><span id="cm-val">45 dk</span><button class="pb sq" id="cm-plus">+</button><button class="pb acc" id="cm-go">Başlat</button></div></div>
+  </div>
+  <div class="alert" id="alert"><div class="at" id="alertt"></div><button class="pb danger" id="alert-kill">Kapat</button><button class="x" id="alert-x">✕</button></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="edit" id="edit">
+    <i class="g gl" data-g="l"></i><i class="g gr" data-g="r"></i>
+    <i class="g gtl" data-g="tl"></i><i class="g gtr" data-g="tr"></i><i class="g gbl" data-g="bl"></i><i class="g gbr" data-g="br"></i>
+    <div class="ebox"><div class="ehint">Sürükle: taşı · Kenar: boyut</div><button class="edone" id="edone">Bitti</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="grow.js"></script>
+</body>
+</html>

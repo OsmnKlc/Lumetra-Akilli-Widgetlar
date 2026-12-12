@@ -1,0 +1,35 @@
+/* grow-fix (Windy): window = open-size envelope; compact pill and full panel anchored top-right; one clip-path reveals from the top-right corner */
+html,body{background:transparent!important;overflow:hidden!important}
+#card{ position:absolute!important; inset:0!important; padding:0!important; }
+#compact, #full{
+  display:block!important;
+  position:absolute!important; top:var(--grow-pad,8px)!important; right:var(--grow-pad,8px)!important; left:auto!important; bottom:auto!important;
+  margin:0!important;
+}
+#compact{ width:300px!important; height:104px!important; }
+#full{ width:365px!important; height:456px!important; }
+#card{
+  clip-path: inset(8px 8px calc(100% - 112px) calc(100% - 308px) round 52px);
+  transition: clip-path var(--grow-ms,260ms) cubic-bezier(.22,.8,.25,1);
+}
+body.expanded #card{ clip-path: inset(8px 8px 8px 8px round 22px); }
+/* content swap: compact fades out fast, full fades in 80..260 ms; closing: full gone within 120 ms */
+#compact, #full{ transition: opacity 120ms ease-out; }
+body.expanded #compact{ opacity:0!important; pointer-events:none!important; transition: opacity 80ms ease-out; }
+body:not(.expanded) #full{ opacity:0!important; pointer-events:none!important; transition: opacity 120ms ease-in; }
+body.expanded #full{ opacity:1!important; transition: opacity 180ms ease-out 80ms; }
+body.grow-measure{}
+
+/* grow-fix: keep the full panel's dark background while it fades out on close (body.collapsed dropped it instantly) */
+#full{ background:#081627!important; }
+
+/* posfix: the anchor corner follows where the card was dropped (html[data-anchor], default tr above) */
+html[data-anchor="tl"] #compact, html[data-anchor="tl"] #full, html[data-anchor="bl"] #compact, html[data-anchor="bl"] #full{ left:var(--grow-pad,8px)!important; right:auto!important; }
+html[data-anchor="bl"] #compact, html[data-anchor="bl"] #full, html[data-anchor="br"] #compact, html[data-anchor="br"] #full{ top:auto!important; bottom:var(--grow-pad,8px)!important; }
+html[data-anchor="tl"] #card{ clip-path: inset(8px calc(100% - 308px) calc(100% - 112px) 8px round 52px); }
+html[data-anchor="bl"] #card{ clip-path: inset(calc(100% - 112px) calc(100% - 308px) 8px 8px round 52px); }
+html[data-anchor="br"] #card{ clip-path: inset(calc(100% - 112px) 8px 8px calc(100% - 308px) round 52px); }
+html[data-anchor] body.expanded #card{ clip-path: inset(8px 8px 8px 8px round 22px); }
+
+/* fix 2026-12-11: grow-fix forced #full to display:block, so .map (flex:1) collapsed to 0 px and the Windy map vanished. Keep the panel a flex column. */
+#full{ display:flex!important; flex-direction:column!important; }

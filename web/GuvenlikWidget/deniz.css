@@ -1,0 +1,174 @@
+
+/* ================= deniz camı (approved design language) ================= */
+:root{
+  --d-glass:rgba(6,20,40,.48); --d-glass-strong:rgba(6,18,36,.62);
+  --d-rim:rgba(160,220,255,.16); --d-rim-top:rgba(200,240,255,.22);
+  --d-div:rgba(160,210,255,.10); --d-fill:rgba(140,200,255,.08); --d-fill-h:rgba(140,200,255,.13);
+  --d-t1:#F1F7FB; --d-t2:rgba(225,238,248,.72); --d-t3:rgba(225,238,248,.48);
+  --d-blue:#5FC8FF; --d-mint:#3EE0C8; --d-amber:#FFC86B; --d-coral:#FF7E73; --d-violet:#A9B4FF;
+  --d-track:rgba(160,210,255,.12);
+}
+html,body{background:transparent!important}
+body{color:var(--d-t1)}
+/* card = glass, inset 8px from the (transparent) window on every side: shadow room */
+.card,.card.open{
+  margin:8px!important;width:calc(100% - 16px)!important;
+  background:var(--d-glass)!important;
+  border:0!important;border-radius:18px!important;
+  box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important;
+  overflow:hidden}
+.card.open{background:var(--d-glass-strong)!important;border-radius:22px!important}
+.card::before{background:linear-gradient(180deg,rgba(200,240,255,.05),transparent 30%)!important}
+/* text scale: primary / secondary / tertiary */
+.mut,.sub,.small,.lbl,.cap{color:var(--d-t3)}
+.stat,.line2,.ck,body{color:var(--d-t1)}
+.ico16,.ico14,.ico18,.ico,.gear,.chev,.shield{color:var(--d-t2)}
+/* inner surfaces: fills and hairlines in ice blue */
+.box,.vpn,.sect{background:rgba(120,190,255,.05)!important;border-color:var(--d-div)!important;box-shadow:inset 0 0 0 1px var(--d-div)}
+.box,.vpn{border:0!important}
+.sep,.tabs,.hr{border-color:var(--d-div)!important}
+.sep{background:var(--d-div)!important}
+.b,.mini,.pb,.seg button{background:var(--d-fill)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.10);color:var(--d-t1)!important}
+.b{border-radius:12px!important}
+.b:hover,.mini:hover,.pb:hover,.seg button:hover{background:var(--d-fill-h)!important}
+.b.on,.pb.acc,.seg button.on,.edone{background:linear-gradient(180deg,#5FE3D0,#2BB8C9)!important;color:#032228!important;box-shadow:none!important}
+.gear:hover,.gear.on{color:var(--d-blue)!important;background:var(--d-fill)!important}
+.chev:hover{color:var(--d-blue)!important}
+.tabs{display:flex;gap:4px;padding:3px;background:rgba(0,0,0,.18);border-radius:999px;border-bottom:0!important}
+.tabs button{border-radius:999px!important;border-bottom:0!important;margin-bottom:0!important;color:var(--d-t2)!important}
+.tabs button.on{background:rgba(95,200,255,.16)!important;color:var(--d-t1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.link,.linkbtn{color:var(--d-blue)!important}
+/* status colors only */
+.dot.ok{background:var(--d-mint)!important;box-shadow:0 0 6px rgba(62,224,200,.55)!important}
+.dot.warn{background:var(--d-amber)!important;box-shadow:0 0 6px rgba(255,200,107,.5)!important}
+.dot.bad{background:var(--d-coral)!important;box-shadow:0 0 6px rgba(255,126,115,.55)!important}
+.net .dn,.net .dn *{color:var(--d-blue)!important}
+.net .upc,.net .upc *{color:var(--d-amber)!important}
+.ov,.tip,.toast,.mbox{background:rgba(6,18,36,.94)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--d-rim)!important;color:var(--d-t1)!important}
+.ov input,.ov select,.mbox input,input,select{background:rgba(0,10,25,.30)!important;border-color:var(--d-div)!important;color:var(--d-t1)!important}
+.mi:hover{background:var(--d-fill)!important}
+.sw.on{background:var(--d-mint)!important}
+::-webkit-scrollbar-thumb{background:rgba(160,210,255,.22)!important}
+
+/* ---- Güvenlik compact: [ring] [text] [badge] [refresh] [chevron column] ---- */
+.slim{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-rows:auto auto;column-gap:6px;row-gap:3px;align-items:center}
+.slim>.ring{grid-column:1;grid-row:1/3}
+.slim>.mid{display:contents}
+.slim .name{grid-column:2;grid-row:1;min-width:0;margin-bottom:0!important}
+.slim .name .nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.slim .sbadge{grid-column:3;grid-row:1;margin-left:0!important;background:var(--d-coral)!important;color:#2a0b0b!important;box-shadow:none!important}
+.slim .checks{grid-column:2/4;grid-row:2;gap:8px!important}
+.slim .sref{grid-column:4;grid-row:1/3;width:18px;height:18px;display:grid;place-items:center;opacity:.65;cursor:pointer;border-radius:50%}
+.slim .sref:hover{opacity:1;background:var(--d-fill)}
+.slim .schev{grid-column:5;grid-row:1/3;margin:0!important;width:18px;height:26px;display:grid;place-items:center;color:var(--d-t2)}
+.slim .schev svg{width:15px;height:15px}
+.slim .schev.up svg{transform:rotate(180deg)}
+.card{min-height:calc(100vh - 16px)!important}
+.card.mini .inner{padding-left:7px!important;padding-right:6px!important}
+.slim{column-gap:5px!important}
+.slim .name .ico{display:none}
+
+
+/* ---- open/expanded: near-opaque deniz navy, no outer shadows ---- */
+.card{transition:background-color 180ms ease,border-radius 180ms ease;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);overflow:hidden!important}
+.card:not(.mini){background:rgba(6,18,36,.94)!important;border-radius:22px!important;
+  backdrop-filter:blur(28px) saturate(140%)!important;-webkit-backdrop-filter:blur(28px) saturate(140%)!important;
+  --d-t2:rgba(235,245,255,.74);--d-t3:rgba(235,245,255,.74)}
+.card:not(.mini) .mut,.card:not(.mini) .sub,.card:not(.mini) .small,.card:not(.mini) .lbl,.card:not(.mini) .cap,.card:not(.mini) .note{color:rgba(235,245,255,.74)!important}
+.card:not(.mini) .box,.card:not(.mini) .sect,.card:not(.mini) .vpn,.card:not(.mini) .pill:not(.on){background:rgba(140,200,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.16)!important;border:0!important}
+/* no shadows anywhere behind the glass */
+.card,.card.open,.compact,body.expanded .full{box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important}
+.ov,.tip,.toast,.mbox{box-shadow:inset 0 0 0 1px var(--d-rim)!important}
+
+/* ================= gs2 open layout (376×430 window = 360×414 glass) ================= */
+.card:not(.mini) .inner{padding:16px 16px 12px!important;height:calc(100vh - 16px);display:flex;flex-direction:column;overflow:hidden}
+.card:not(.mini) .head{height:32px;gap:10px;flex:none}
+.card:not(.mini) .ttl{flex:0 0 auto;font-size:0;gap:0;color:var(--d-t2)}
+.card:not(.mini) .ttl .ico{width:16px;height:16px}
+.card:not(.mini) .htabs{width:176px;margin-left:auto;flex:none}
+.card:not(.mini) .hr{gap:2px;flex:none}
+.card:not(.mini) .hr .badge{display:none!important}
+.card:not(.mini) .hr .gear{width:24px;height:24px;border-radius:50%}
+.card:not(.mini) .hr .chev{margin:0;width:24px;height:24px;display:grid;place-items:center}
+.htabs span{flex:1;text-align:center;height:26px;line-height:26px;border-radius:999px;font-size:12px;color:var(--d-t2);cursor:pointer;border-bottom:0!important;padding:0!important;margin:0!important}
+.htabs span.on{background:rgba(95,200,255,.16)!important;color:var(--d-t1)!important;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.card:not(.mini) #drawer{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px}
+#g2{flex:1;min-height:0;display:flex;flex-direction:column}
+#det{flex:1;min-height:0;display:flex;flex-direction:column}
+.sp{flex:1}
+.num{font-variant-numeric:tabular-nums}
+.g2i{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.g2score{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(140,200,255,.06);box-shadow:inset 0 0 0 1px rgba(160,220,255,.16);flex:none}
+.g2ring{position:relative;width:58px;height:58px;flex:none}
+.g2ring .v{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:17px;color:var(--d-t1)}
+.g2st{flex:1;min-width:0}
+.g2st .h{font-size:13px;font-weight:600;color:var(--d-t1)}
+.g2st .s{font-size:11px;color:rgba(235,245,255,.74);margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g2more{opacity:.8}
+
+.g2btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 14px;border-radius:999px;background:rgba(140,200,255,.10);font-size:12px;font-weight:600;color:var(--d-t1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);white-space:nowrap;cursor:pointer;flex:none}
+.g2btn:hover{background:rgba(140,200,255,.16)}
+.g2btn.pri{background:linear-gradient(180deg,#5FE3D0,#2BB8C9);color:#032228;box-shadow:none}
+.g2btn.sm{height:26px;padding:0 11px;font-size:11.5px}
+
+.g2grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;flex:none}
+.chipst{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:rgba(140,200,255,.06);box-shadow:inset 0 0 0 1px rgba(160,220,255,.16);font-size:12px;min-width:0}
+.chipst .cico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none}
+.chipst .ct{min-width:0}
+.chipst b{display:block;font-size:12.5px;font-weight:600;color:var(--d-t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chipst .ct span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.g2sh{display:flex;align-items:center;margin:14px 2px 7px;flex:none}
+.g2sh>span:first-child{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(235,245,255,.74)}
+.g2all{font-size:11px;color:rgba(235,245,255,.74);cursor:pointer}
+.g2all:hover{color:var(--d-blue)}
+.g2tot{font-size:11px;color:rgba(235,245,255,.74)}
+
+.g2list{border-radius:14px;overflow:hidden;background:rgba(140,200,255,.06);box-shadow:inset 0 0 0 1px rgba(160,220,255,.16);flex:none}
+.g2ar{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.g2ar.bt{border-top:1px solid var(--d-div)}
+.g2ar .tx{flex:1;min-width:0}
+.g2ar .t{font-size:12.5px;color:var(--d-t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2ar .s{font-size:11px;color:rgba(235,245,255,.74);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Depolama */
+.g2disks{border-radius:14px;padding:4px 14px;background:rgba(140,200,255,.06);box-shadow:inset 0 0 0 1px rgba(160,220,255,.16);flex:none}
+.g2dr{padding:10px 0;cursor:pointer}
+.g2dr .l1{font-size:12.5px;margin-bottom:7px;gap:0;color:var(--d-t1)}
+.g2dr .l1 svg{margin-right:8px;color:var(--d-t2)}
+.g2dr .l1 b{font-weight:600}
+.g2dr .nm{margin-left:6px;font-size:11px;color:rgba(235,245,255,.74);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+.g2dr .tot{color:rgba(235,245,255,.6)}
+.g2bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.g2bar>i{display:block;height:100%;border-radius:3px}
+.g2dr .lbl{margin-top:5px;font-size:11px;color:rgba(235,245,255,.74)}
+.g2dv{height:1px;background:var(--d-div)}
+.g2moredrv{padding:6px 0;font-size:11px;color:rgba(235,245,255,.74);text-align:right;cursor:pointer}
+.g2clean{border-radius:14px;padding:2px 14px;background:rgba(140,200,255,.06);box-shadow:inset 0 0 0 1px rgba(160,220,255,.16);flex:none}
+.g2clean .kv{height:28px;font-size:12.5px;line-height:28px;cursor:pointer}
+.g2clean .kv>span:first-child{color:rgba(235,245,255,.74)}
+.g2clean .kv b{font-variant-numeric:tabular-nums}
+.g2acts{display:flex;gap:8px;margin-top:12px;flex:none}
+.g2acts .big{height:32px;font-size:12.5px}
+.g2acts .pri{flex:1}
+.g2foot{margin-top:auto;display:flex;justify-content:flex-end;padding-top:6px}
+
+/* detail view ("Tümü"): all existing sections, one column, scrolls inside the fixed card */
+.dback{display:flex;align-items:center;gap:10px;flex:none;margin-bottom:8px;font-size:12px}
+#dback-b{cursor:pointer;color:var(--d-blue);font-weight:600}
+.dback .sp{color:rgba(235,245,255,.74);text-align:right;font-size:11px}
+.detbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
+.detbody .cols{display:block!important}
+.detbody .cols>div+div{margin-top:0}
+.card:not(.mini) .msg{position:absolute;left:8px;right:8px;bottom:8px}
+
+/* ===== 2026-12-04: expanded state fully opaque #081627 (designer), no backdrop blur; compact (.mini) stays glassy ===== */
+.card:not(.mini){background:#081627!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card:not(.mini) .box,.card:not(.mini) .sect,.card:not(.mini) .vpn,.card:not(.mini) .pill:not(.on){background:#0F2236!important;box-shadow:inset 0 0 0 1px #1E3A55!important}
+
+/* gs2 inner cards opaque #0F2236, borders #1E3A55 */
+.g2score,.chipst,.g2list,.g2disks,.g2clean{background:#0F2236!important;box-shadow:inset 0 0 0 1px #1E3A55!important}
+/* popovers inside open state opaque too */
+.ov,.tip,.toast,.mbox{background:#081627!important}

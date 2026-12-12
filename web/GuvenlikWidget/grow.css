@@ -1,0 +1,72 @@
+/* grow-fix: window is the open-size envelope; card anchored at the bottom-right; the card box grows/shrinks with CSS only */
+html,body{background:transparent!important;overflow:hidden!important}
+#card{
+  position:absolute!important; right:var(--grow-pad,8px)!important; bottom:var(--grow-pad,8px)!important; left:auto!important; top:auto!important;
+  margin:0!important; min-height:0!important;
+  width:272px!important;
+  display:flex!important; flex-direction:column!important; justify-content:flex-start!important;
+  transition: width var(--grow-ms,260ms) cubic-bezier(.22,.8,.25,1), height var(--grow-ms,260ms) cubic-bezier(.22,.8,.25,1), border-radius 200ms ease, background-color 200ms ease;
+  will-change: width, height;
+}
+#card > .inner{ flex:none; display:grid!important; grid-template-columns:minmax(0,1fr); align-content:start; }
+#card > .inner > .head, #card > .inner > #usb{ grid-column:1; }
+#card > .inner > #collapsed, #card > .inner > #drawer{ grid-column:1; grid-row:3; align-self:start; min-width:0; }
+/* both states stay in the layout (stacked) so nothing jumps; opacity does the swap */
+#card > .inner > #collapsed, #card > .inner > #drawer{
+  display:block!important; opacity:1; visibility:visible;
+  transition: opacity 120ms ease-out, visibility 0s linear 0s; }
+#card > .inner > #collapsed.hide, #card > .inner > #drawer.hide{
+  opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  transition: opacity 120ms ease-out, visibility 0s linear 120ms; }
+#card.grow-open > .inner > #drawer{ transition: opacity 180ms ease-out 80ms, visibility 0s linear 80ms; }
+#card.grow-closing > .inner > #drawer{ transition: opacity 120ms ease-in, visibility 0s linear 120ms; }
+#card.grow-open #drawer{ transition: opacity 180ms ease-out 80ms; }
+#card.grow-open #collapsed{ transition: opacity 100ms ease-out; }
+
+/* measuring: temporarily drop the inactive state from layout */
+#card.grow-m-compact > .inner > #drawer{ display:none!important; }
+#card.grow-m-open > .inner > #collapsed{ display:none!important; }
+#card.grow-measure{ height:auto!important; }
+
+#card:not(.mini){ width:360px!important; }
+#card.grow-measure{ width:auto!important; }
+#card.grow-m-compact{ width:272px!important; }
+#card.grow-m-open{ width:360px!important; }
+
+/* ===== notif-fix: open card = fixed size; header + tabs stay, ONE content area scrolls (never resize the window) ===== */
+#card:not(.mini) > .inner{ height:calc(100vh - 16px)!important; grid-template-rows:auto auto minmax(0,1fr)!important; overflow:hidden!important; }
+#card:not(.mini) > .inner > #drawer{ align-self:stretch!important; height:100%!important; display:flex!important; flex-direction:column!important; min-height:0!important; overflow:hidden!important; }
+#card:not(.mini) #g2{ flex:1 1 auto!important; min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important; overscroll-behavior:contain; padding-right:4px; }
+#card:not(.mini) #det{ flex:1 1 auto!important; min-height:0!important; display:flex!important; flex-direction:column!important; }
+#card:not(.mini) #det.hide{ display:none!important; }
+#card:not(.mini) .detbody{ flex:1 1 auto!important; min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important; overscroll-behavior:contain; padding-right:4px; }
+/* no nested scroll areas: lists grow with the content, the single area above scrolls */
+#card:not(.mini) .list, #card:not(.mini) .list.tall{ max-height:none!important; overflow:visible!important; }
+/* thin dark scrollbar, only drawn when there is something to scroll */
+::-webkit-scrollbar{ width:6px; height:6px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.18)!important; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,.3)!important; }
+/* more content below: soft fade into #081627 over the last 16px (no shadow) */
+/* hotfix-1212: a mask-image on the scroller forces a full repaint of the whole list on every scroll frame (laggy / frozen scrolling).
+   The same fade is now a static overlay on the drawer, shown while a scroll area has more content below. */
+.sc-more{ -webkit-mask-image:none!important; mask-image:none!important; }
+#card:not(.mini) > .inner > #drawer{ position:relative; }
+#card:not(.mini) > .inner > #drawer:has(.sc-more)::after{ content:""; position:absolute; left:0; right:6px; bottom:0; height:18px; pointer-events:none; background:linear-gradient(to bottom,rgba(8,22,39,0),#081627); }
+/* section highlight after "Bak" */
+.sec-hl{ border-radius:12px; box-shadow:0 0 0 2px #3EE0C8; transition:box-shadow 200ms ease; }
+
+/* posfix: the anchor corner follows where the card was dropped (default br above) */
+html[data-grow-anchor="tl"] #card, html[data-grow-anchor="bl"] #card{ left:var(--grow-pad,8px)!important; right:auto!important; }
+html[data-grow-anchor="tl"] #card, html[data-grow-anchor="tr"] #card{ top:var(--grow-pad,8px)!important; bottom:auto!important; }
+
+/* posfix: position edit mode (settings gear) - the only sign is a 1px edge highlight */
+html.editing #card{ outline:1px solid #3EE0C8!important; outline-offset:-1px!important; }
+
+/* Eksik sürücüler: tarama sırasında ince ilerleme çubuğu */
+.missbar{height:2px;margin:4px 0 2px;background:rgba(160,220,255,.12);border-radius:2px;overflow:hidden}
+.missbar i{display:block;height:100%;width:35%;background:var(--d-mint,#3EE0C8);animation:missmv 1.1s ease-in-out infinite}
+@keyframes missmv{0%{margin-left:-35%}100%{margin-left:100%}}
+#sec-miss .sech{display:flex;align-items:center}
+#sec-miss .sech .mini{margin-left:auto;padding:1px 7px;font-size:10px}
+#sec-miss .dot.tq{background:#2fe0d0;box-shadow:0 0 6px rgba(47,224,208,.65)}

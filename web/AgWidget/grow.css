@@ -1,0 +1,29 @@
+
+/* Ağ / Sistem: card anchored top-left (Ağ) or bottom-left (Sistem) */
+html[data-grow-anchor] #card{
+  position:absolute!important; left:var(--grow-pad,8px)!important; right:auto!important; margin:0!important;
+  transition: height var(--grow-ms,260ms) cubic-bezier(.22,.8,.25,1), background-color 200ms ease;
+}
+html[data-grow-anchor="tl"] #card{ top:var(--grow-pad,8px)!important; bottom:auto!important; }
+html[data-grow-anchor="bl"] #card{ bottom:var(--grow-pad,8px)!important; top:auto!important; }
+/* posfix: right-hand anchors (card dropped on the right half) */
+html[data-grow-anchor="tr"] #card{ top:var(--grow-pad,8px)!important; bottom:auto!important; }
+html[data-grow-anchor="br"] #card{ bottom:var(--grow-pad,8px)!important; top:auto!important; }
+html[data-grow-anchor="tr"] #card, html[data-grow-anchor="br"] #card{ right:var(--grow-pad,8px)!important; left:auto!important; }
+html[data-grow-anchor] #card:not(.open) .drawer{ display:block!important; opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  transition: opacity 120ms ease-in, visibility 0s linear 120ms; }
+html[data-grow-anchor] #card.grow-open .drawer{ transition: opacity 180ms ease-out 80ms, visibility 0s linear 80ms; }
+html[data-grow-anchor] #card .drawer{ display:block!important; }
+html[data-grow-anchor] #card.grow-m-compact .drawer{ display:none!important; }
+html[data-grow-anchor] #card.grow-measure{ height:auto!important; }
+
+/* ===== notif-fix: one scroll area (the drawer) when the open card would exceed the usable height; thin dark scrollbar ===== */
+::-webkit-scrollbar{ width:6px; height:6px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.18)!important; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,.3)!important; }
+.sc-more{ -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent); mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent); }
+#card.open .devs, #card.open .devs.big, #card.open .apps, #card.open .hl{ max-height:none!important; overflow:visible!important; }
+
+/* posfix: position edit mode (settings gear) - the only sign is a 1px edge highlight */
+html.editing #card{ outline:1px solid #3EE0C8!important; outline-offset:-1px!important; }

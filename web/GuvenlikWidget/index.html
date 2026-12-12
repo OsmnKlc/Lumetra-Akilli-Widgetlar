@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr" data-grow-anchor="br" data-grow-state="mini" data-grow-scroll="#detbody,#g2">
+<head>
+<meta charset="utf-8">
+<title>Güvenlik ve Depolama</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deniz.css">
+<link rel="stylesheet" href="grow.css">
+</head>
+<body>
+<div class="card" id="card">
+  <div class="inner">
+    <div class="head" id="head">
+      <div class="ttl" id="grab">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.2v5.8c0 5-3.4 8.6-8 9.8-4.6-1.2-8-4.8-8-9.8V6.2L12 3z"/><path d="M9 12.2l2.1 2.1L15.4 10"/></svg>
+        Güvenlik ve Depolama
+      </div>
+      <div class="tabs htabs" id="htabs"><span data-t="guv" id="tab-guv">Güvenlik</span><span data-t="dep" id="tab-dep">Depolama</span></div>
+      <div class="hr">
+        <span class="badge hide" id="badge">0</span>
+        <span class="gear" id="pos" title="Konumu düzenle"><svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="gear" id="refresh" title="Yenile"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></span>
+        <div class="chev" id="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+    </div>
+    <div id="usb" class="toast hide"></div>
+    <div id="collapsed"></div>
+    <div id="drawer" class="hide">
+      <div id="g2"></div>
+      <div id="det" class="hide">
+        <div class="dback"><span id="dback-b">‹ Geri</span><span class="sp" id="det-title"></span></div>
+        <div id="detbody" class="detbody">
+          <div id="pane-guv" class="cols"></div>
+          <div id="pane-dep" class="cols hide"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="msg" class="msg hide"></div>
+</div>
+<div id="modal" class="modal hide"><div class="mbox"><div id="mtitle" class="mt"></div><div id="mtext" class="mx"></div><div id="minput"></div><div class="mb"><button class="pb" id="mno">Vazgeç</button><button class="pb acc" id="myes">Onayla</button></div></div></div>
+<script src="app.js"></script>
+<script src="grow.js"></script>
+</body>
+</html>

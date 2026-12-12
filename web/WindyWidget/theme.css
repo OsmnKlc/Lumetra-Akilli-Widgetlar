@@ -1,0 +1,7 @@
+/* Widget Paketi - Görünüm ayarları (tepsi menüsü > "Görünüm ayarları…").
+   Sayfaya yalnızca kullanıcı bir değeri değiştirince eklenir; kurallar html[data-wt-*] bayraklarına bağlı,
+   değişkenler (--wt-*) ThemeSync.cs tarafından yazılır. Ayar yoksa bu dosya hiçbir şeyi değiştirmez. */
+/* Hava Durumu: küçük haldeki gökyüzü resmi olduğu gibi kalır; yalnızca açık panel zemini ve vurgu değişir. */
+html[data-wt-solid] body.expanded .full{background:var(--wt-solid)!important}
+html[data-wt-acc]{--d-mint:var(--wt-acc)}
+html[data-wt-acc] .b.on,html[data-wt-acc] .pb.acc,html[data-wt-acc] .seg button.on,html[data-wt-acc] .edone{background:var(--wt-acc)!important;color:var(--wt-on)!important}

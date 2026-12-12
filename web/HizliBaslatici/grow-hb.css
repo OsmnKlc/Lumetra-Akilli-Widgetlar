@@ -1,0 +1,12 @@
+/* grow-fix (HB): window = max-height envelope, top fixed, horizontally centred. The sheet is always laid out;
+   a clip-path on #wrap reveals it from the top edge (centre) . */
+#sheet{ display:block!important; }
+#wrap{ clip-path: inset(0 0 calc(100% - var(--grow-idle-b, 84px)) 0 round 0 0 40px 40px);
+  transition: clip-path var(--grow-ms,260ms) cubic-bezier(.22,.8,.25,1); }
+body:not(.idle) #wrap{ clip-path: inset(0 0 0 0 round 0 0 20px 20px); }
+/* sheet content appears 80..260 ms on open, disappears within 120 ms on close */
+#sheet{ opacity:0; transition: opacity 120ms ease-in!important; transform:none!important; }
+body:not(.idle) #sheet{ opacity:1; transition: opacity 180ms ease-out 80ms!important; }
+
+/* posfix: position edit mode - only sign is a 1px #3EE0C8 edge on the bar */
+html.editing #pill{ outline:1px solid #3EE0C8!important; outline-offset:-1px!important; }

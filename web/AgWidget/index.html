@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr" data-grow-scroll=".drawer" data-grow-anchor="tl" data-grow-width="fixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ağ</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deniz.css">
+<link rel="stylesheet" href="grow.css">
+</head>
+<body>
+<div class="card" id="card">
+  <div class="head">
+    <div class="ttl">
+      <svg class="ico16" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.5a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>Ağ</span>
+    </div>
+    <div class="hr">
+      <svg class="shield hide" id="vpnbadge" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg>
+      <svg class="bars" id="bars" viewBox="0 0 20 16"><rect x="1" y="11" width="3" height="4" rx=".6"/><rect x="6" y="8" width="3" height="7" rx=".6"/><rect x="11" y="5" width="3" height="10" rx=".6"/><rect x="16" y="1.5" width="3" height="13.5" rx=".6"/></svg>
+      <button class="gear" id="gear" title="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="stat"><i class="dot" id="dot"></i><span id="conn">Kontrol ediliyor…</span></div>
+  <div class="net"><span class="dn" id="dn">↓ –</span><span class="upc" id="up">↑ –</span><span id="ping">– ms</span></div>
+  <div class="modes">
+    <button class="b" id="m-game" title="Oyun modu: arka planda indirme yapan programları (Steam, Epic, Ubisoft, Free Download Manager, OneDrive) ve Windows Update'i durdurur. Tarayıcılara dokunmaz, oyun açıkken Steam'i kapatmaz. Tekrar basınca hepsini geri açar."><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 3.3a2.4 2.4 0 0 1-4.1 1.4L14.8 15H9.2l-1.7 1.9a2.4 2.4 0 0 1-4.1-1.4L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11.2" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>Oyun modu</span></button>
+    <button class="b" id="m-dl" title="İndirme modu: OneDrive eşitlemesini ve Windows Update'i durdurur; Steam, Epic ve Free Download Manager indirmeleri tüm hızı kullanır. Tekrar basınca geri açar."><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span>İndirme modu</span></button>
+  </div>
+  <button class="chev" id="chev" title="Daha fazla"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+
+  <div class="drawer" id="drawer">
+    <div class="tabs" id="tabs">
+      <button data-t="durum" class="on">Durum</button><button data-t="dev">Cihazlar</button><button data-t="apps">Uygulamalar</button><button data-t="tools">Araçlar</button><button data-t="hist">Geçmiş</button>
+    </div>
+
+    <div class="pane" id="p-durum">
+      <div class="nets" id="nets"><div class="note">Wi-Fi ağları okunuyor…</div></div>
+      <div class="tg" id="t-autowifi" data-tip="Bağlı olduğun Wi-Fi'nin sinyali eşiğin altında 20 sn kalırsa ve kayıtlı diğer ağ en az seçtiğin kadar daha iyiyse ona geçer. Geçişten sonra 5 dk bekler, oyun açıkken geçmez."><span class="sw"><i></i></span>Sinyal zayıflayınca otomatik geç</div>
+      <div class="sub awsub">Eşik <select id="aw-th"><option value="30">%30</option><option value="35">%35</option><option value="40">%40</option><option value="45">%45</option><option value="50">%50</option><option value="60">%60</option></select> · diğeri en az <select id="aw-gap"><option value="10">%10</option><option value="15">%15</option><option value="20">%20</option><option value="25">%25</option></select> daha iyi</div>
+      <div class="box" id="line">
+        <div id="line-on" class="hide"><div class="row"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg><b>Hat</b><span id="l-rate"></span></div><div class="sub" id="l-q"></div></div>
+        <div id="line-off" class="link">Hat bilgisi için modem girişi yap</div>
+      </div>
+      <div class="graph"><svg id="pg" viewBox="0 0 240 40" preserveAspectRatio="none"><polyline id="pgl" points=""/></svg>
+        <select id="ptarget" title="Ping hedefi"><option value="google">Google</option><option value="cloudflare">Cloudflare</option><option value="modem">Modem</option><option value="custom">Özel…</option></select></div>
+      <div class="line2" id="q">Kayıp – · Titreşim –</div>
+      <div class="line2" id="ext">Dış IP –</div>
+      <div class="line2" id="use">Bugün – · Bu ay –</div>
+      <div class="tg" id="t-auto" data-tip="Bir oyun başlayınca Oyun modunu kendiliğinden açar, oyun kapanınca geri alır."><span class="sw"><i></i></span>Oyun açılınca otomatik</div>
+    </div>
+
+    <div class="pane hide" id="p-dev">
+      <div class="devh"><span id="devt">Cihazlar</span><button class="mini" id="devscan" title="Ağı şimdi tara">Tara</button></div>
+      <div class="devs big" id="devs"></div>
+      <div class="note small" id="devnote"></div>
+      <div class="note small hide" id="tplnote"></div>
+      <div class="gst hide" id="gst"><span class="grow">Misafir ağı</span><button class="mini" id="gst-b">Hız</button></div>
+      <div class="tg" id="t-newdev" data-tip="Ağına daha önce görülmemiş bir cihaz bağlanınca bildirim gösterir."><span class="sw"><i></i></span>Yeni cihaz uyarısı</div>
+      <div class="lbl">Oda ölçümü</div>
+      <div class="rooms" id="rooms"></div>
+      <div class="roomin"><input id="room-name" type="text" placeholder="Oda adı (örn. Salon)" maxlength="24" spellcheck="false" autocomplete="off"><button class="pb acc" id="room-go">Ölç</button></div>
+      <div class="qrbtns" id="qrbtns"></div>
+    </div>
+
+    <div class="pane hide" id="p-apps">
+      <div class="devh"><span>Bugün en çok kullananlar</span><button class="mini" id="apprefresh">Yenile</button></div>
+      <div class="apps" id="apps"><div class="note">Yükleniyor…</div></div>
+      <div class="note small">Hız sınırı programın gönderme (yükleme) hızını sınırlar.</div>
+      <div class="tg" id="t-dlshut" data-tip="Süren bir indirme bitince (hız 3 dakika boyunca düşük kalınca) bilgisayarı kapatır. Kapanmadan önce 2 dakika iptal şansı verir."><span class="sw"><i></i></span>İndirme bitince bilgisayarı kapat</div>
+      <button class="pb hide" id="appclear">Tüm engel ve sınırları kaldır</button>
+    </div>
+
+    <div class="pane hide" id="p-tools">
+      <div class="vpn"><svg class="ico18" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>VPN</b><span class="grow mut" id="vpnname">Cloudflare WARP</span><span class="sw big" id="t-vpn"><i></i></span></div>
+      <div class="lbl">DNS</div>
+      <div class="seg" id="dns"><button data-d="cloudflare">Cloudflare</button><button data-d="google">Google</button><button data-d="auto">Otomatik</button></div>
+      <div class="row2"><button class="pb" id="repair">Bağlantıyı onar</button><button class="pb" id="speed">Hız testi</button></div>
+      <div class="sub center" id="speedres"></div>
+      <div class="vpn"><span class="grow">Mobil hotspot</span><span class="mut small" id="hsinfo"></span><span class="sw big" id="t-hs"><i></i></span></div>
+      <div class="row2"><button class="pb" id="mui">Modem arayüzü</button><button class="pb" id="mreboot">Modemi yeniden başlat</button></div>
+      <div class="sub center hide" id="helpnote"></div>
+    </div>
+
+    <div class="pane hide" id="p-hist">
+      <div class="lbl">Kesintiler</div>
+      <div class="hl" id="outs"></div>
+      <div class="lbl">Hız testleri</div>
+      <div class="hl" id="tests"></div>
+    </div>
+  </div>
+
+  <div class="ov" id="ov-menu">
+    <button class="mi" id="mi-modem">Modem girişi</button>
+    <button class="mi" id="mi-tpl">Router girişi</button>
+    <button class="mi" id="mi-edit">Konumu ve boyutu düzenle</button>
+  </div>
+
+  <div class="ov" id="ov-login">
+    <div class="oh"><span>Modem girişi</span><button class="x" id="login-x">✕</button></div>
+    <label>Kullanıcı adı</label><input id="lg-user" type="text" autocomplete="off" spellcheck="false">
+    <label>Şifre</label><div class="pw"><input id="lg-pass" type="password" autocomplete="off"><button class="eye" id="lg-eye" title="Göster">👁</button></div>
+    <label>Modem adresi</label><input id="lg-host" type="text" autocomplete="off" spellcheck="false">
+    <button class="pb acc wide" id="lg-save">Kaydet ve bağlan</button>
+    <div class="sub center" id="lg-msg">Şifre bu bilgisayarda şifreli saklanır.</div>
+    <button class="linkbtn hide" id="lg-forget">Kayıtlı girişi sil</button>
+  </div>
+
+  <div class="ov" id="ov-custom">
+    <div class="oh"><span>Özel ping hedefi</span><button class="x" id="cu-x">✕</button></div>
+    <input id="cu-host" type="text" placeholder="örnek: 1.1.1.1 veya sunucu adı" spellcheck="false">
+    <button class="pb acc wide" id="cu-ok">Kaydet</button>
+  </div>
+
+  <div class="ov" id="ov-confirm">
+    <div class="ct" id="confirmt"></div>
+    <div class="row2"><button class="pb" id="cf-no">Vazgeç</button><button class="pb danger" id="cf-yes">Evet</button></div>
+  </div>
+
+  <div class="ov" id="ov-tpl">
+    <div class="oh"><span>Router girişi</span><button class="x" id="tpl-x">✕</button></div>
+    <label>Kullanıcı adı</label><input id="tp-user" type="text" autocomplete="off" spellcheck="false" maxlength="15">
+    <label>Şifre</label><div class="pw"><input id="tp-pass" type="password" autocomplete="off" maxlength="15"><button class="eye" id="tp-eye" title="Göster">👁</button></div>
+    <label>Router adresi</label><input id="tp-host" type="text" autocomplete="off" spellcheck="false">
+    <button class="pb acc wide" id="tp-save">Kaydet ve bağlan</button>
+    <div class="sub center" id="tp-msg">Şifre bu bilgisayarda şifreli saklanır.</div>
+    <div class="sub center warn">Her basışta tek deneme yapılır. Router 10 hatalı denemede 2 saat kilitlenir.</div>
+    <div class="row2 top6"><button class="pb" id="tp-ui">Router sayfasını aç</button><button class="pb hide" id="tp-forget">Kayıtlıyı sil</button></div>
+  </div>
+
+  <div class="ov" id="ov-wan">
+    <div class="oh"><span>Hat hızın kaç Mbit?</span><button class="x" id="wan-x">✕</button></div>
+    <div class="sub center">Bir kez sorulur. Hız sınırı için router'a toplam hız girmek gerekiyor.</div>
+    <label>İndirme (Mbit)</label><input id="wan-d" type="text" inputmode="numeric" maxlength="3" placeholder="örn. 50">
+    <label>Yükleme (Mbit)</label><input id="wan-u" type="text" inputmode="numeric" maxlength="3" placeholder="örn. 14">
+    <button class="pb acc wide" id="wan-ok">Kaydet</button>
+  </div>
+
+  <div class="ov" id="ov-name">
+    <div class="oh"><span>Cihaza isim ver</span><button class="x" id="nm-x">✕</button></div>
+    <div class="sub center" id="nm-info"></div>
+    <input id="nm-in" type="text" maxlength="32" spellcheck="false" autocomplete="off">
+    <div class="row2 top6"><button class="pb" id="nm-reset">Varsayılan</button><button class="pb acc" id="nm-ok">Kaydet</button></div>
+  </div>
+
+  <div class="ov" id="ov-qr">
+    <div class="oh"><span>Wi-Fi şifresi</span><button class="x" id="qr-x">✕</button></div>
+    <div class="qrs" id="qr-ssid"></div>
+    <div class="qrbox" id="qr-box"></div>
+    <div class="sub center">Telefonun kamerasıyla okut · şifre gösterilmez</div>
+  </div>
+
+  <div class="alert" id="alert"><div class="at" id="alertt"></div><button class="pb" id="alert-btn">İptal</button><button class="x" id="alert-x">✕</button></div>
+  <div class="tip" id="tip"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="edit" id="edit">
+    <div class="ebox"><div class="ehint">Sürükle: taşı · Kenarlar: boyut</div><button class="edone" id="edone">Tamam</button></div>
+    <i class="g gl" data-g="l"></i><i class="g gr" data-g="r"></i><i class="g gtl" data-g="tl"></i><i class="g gtr" data-g="tr"></i><i class="g gbl" data-g="bl"></i><i class="g gbr" data-g="br"></i>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+<script src="grow.js"></script>
+</body>
+</html>

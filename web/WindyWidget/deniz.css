@@ -1,0 +1,94 @@
+
+/* ================= deniz camı (approved design language) ================= */
+:root{
+  --d-glass:rgba(6,20,40,.48); --d-glass-strong:rgba(6,18,36,.62);
+  --d-rim:rgba(160,220,255,.16); --d-rim-top:rgba(200,240,255,.22);
+  --d-div:rgba(160,210,255,.10); --d-fill:rgba(140,200,255,.08); --d-fill-h:rgba(140,200,255,.13);
+  --d-t1:#F1F7FB; --d-t2:rgba(225,238,248,.72); --d-t3:rgba(225,238,248,.48);
+  --d-blue:#5FC8FF; --d-mint:#3EE0C8; --d-amber:#FFC86B; --d-coral:#FF7E73; --d-violet:#A9B4FF;
+  --d-track:rgba(160,210,255,.12);
+}
+html,body{background:transparent!important}
+body{color:var(--d-t1)}
+/* card = glass, inset 8px from the (transparent) window on every side: shadow room */
+.card,.card.open{
+  margin:8px!important;width:calc(100% - 16px)!important;
+  background:var(--d-glass)!important;
+  border:0!important;border-radius:18px!important;
+  box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important;
+  overflow:hidden}
+.card.open{background:var(--d-glass-strong)!important;border-radius:22px!important}
+.card::before{background:linear-gradient(180deg,rgba(200,240,255,.05),transparent 30%)!important}
+/* text scale: primary / secondary / tertiary */
+.mut,.sub,.small,.lbl,.cap{color:var(--d-t3)}
+.stat,.line2,.ck,body{color:var(--d-t1)}
+.ico16,.ico14,.ico18,.ico,.gear,.chev,.shield{color:var(--d-t2)}
+/* inner surfaces: fills and hairlines in ice blue */
+.box,.vpn,.sect{background:rgba(120,190,255,.05)!important;border-color:var(--d-div)!important;box-shadow:inset 0 0 0 1px var(--d-div)}
+.box,.vpn{border:0!important}
+.sep,.tabs,.hr{border-color:var(--d-div)!important}
+.sep{background:var(--d-div)!important}
+.b,.mini,.pb,.seg button{background:var(--d-fill)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.10);color:var(--d-t1)!important}
+.b{border-radius:12px!important}
+.b:hover,.mini:hover,.pb:hover,.seg button:hover{background:var(--d-fill-h)!important}
+.b.on,.pb.acc,.seg button.on,.edone{background:linear-gradient(180deg,#5FE3D0,#2BB8C9)!important;color:#032228!important;box-shadow:none!important}
+.gear:hover,.gear.on{color:var(--d-blue)!important;background:var(--d-fill)!important}
+.chev:hover{color:var(--d-blue)!important}
+.tabs{display:flex;gap:4px;padding:3px;background:rgba(0,0,0,.18);border-radius:999px;border-bottom:0!important}
+.tabs button{border-radius:999px!important;border-bottom:0!important;margin-bottom:0!important;color:var(--d-t2)!important}
+.tabs button.on{background:rgba(95,200,255,.16)!important;color:var(--d-t1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.link,.linkbtn{color:var(--d-blue)!important}
+/* status colors only */
+.dot.ok{background:var(--d-mint)!important;box-shadow:0 0 6px rgba(62,224,200,.55)!important}
+.dot.warn{background:var(--d-amber)!important;box-shadow:0 0 6px rgba(255,200,107,.5)!important}
+.dot.bad{background:var(--d-coral)!important;box-shadow:0 0 6px rgba(255,126,115,.55)!important}
+.net .dn,.net .dn *{color:var(--d-blue)!important}
+.net .upc,.net .upc *{color:var(--d-amber)!important}
+.ov,.tip,.toast,.mbox{background:rgba(6,18,36,.94)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--d-rim)!important;color:var(--d-t1)!important}
+.ov input,.ov select,.mbox input,input,select{background:rgba(0,10,25,.30)!important;border-color:var(--d-div)!important;color:var(--d-t1)!important}
+.mi:hover{background:var(--d-fill)!important}
+.sw.on{background:var(--d-mint)!important}
+::-webkit-scrollbar-thumb{background:rgba(160,210,255,.22)!important}
+
+/* ---- Windy: card is only the shadow-margin frame; the pill / panel keeps its sky ---- */
+.card,.card.open{margin:0!important;width:100%!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px!important;overflow:visible!important}
+.card::before{display:none!important}
+.compact{border:0!important;
+  box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)!important}
+body.expanded .card{border-radius:22px!important}
+body.expanded .full{border-radius:22px;overflow:hidden;
+  background:rgba(6,18,36,.94);
+  backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+  transition:background-color 180ms ease;
+  box-shadow:inset 0 0 0 1px var(--d-rim),inset 0 1px 0 var(--d-rim-top)}
+body.expanded .full .sub,body.expanded .full .mut{color:rgba(235,245,255,.74)}
+/* sky tinted toward a sea palette, per time of day (period logic unchanged) */
+.compact[data-sky="night"]{background:
+  radial-gradient(90% 120% at 100% 0%,rgba(58,127,208,.35),transparent 60%),
+  linear-gradient(110deg,#071a36 0%,#0d2c55 50%,#143e70 100%)!important}
+.compact[data-sky="day"]{background:
+  radial-gradient(70% 80% at 92% -10%,rgba(255,244,200,.55),transparent 46%),
+  linear-gradient(100deg,#1d4f9a 0%,#3a7fd0 45%,#7fb6e8 100%)!important;color:#f3f8fd!important}
+.compact[data-sky="day"] .temp,.compact[data-sky="day"] .loc,.compact[data-sky="day"] .cond{color:#f3f8fd!important;text-shadow:0 1px 2px rgba(4,16,36,.35)}
+.compact[data-sky="day"] .feels,.compact[data-sky="day"] .phase{color:rgba(235,245,255,.85)!important;text-shadow:0 1px 2px rgba(4,16,36,.35)}
+.compact[data-sky="day"] .ui{text-shadow:none}
+.compact[data-sky="day"] .gear{color:#e6f1fb!important}
+.compact[data-sky="dusk"]{background:
+  radial-gradient(65% 90% at 100% 110%,rgba(242,194,122,.85),transparent 55%),
+  linear-gradient(100deg,#123a7a 0%,#2f6fbe 45%,#6aa6dc 75%,#e8b878 100%)!important}
+.compact[data-sky="dawn"]{background:
+  radial-gradient(65% 90% at 0% 110%,rgba(242,194,122,.8),transparent 55%),
+  linear-gradient(260deg,#123a7a 0%,#2f6fbe 45%,#6aa6dc 75%,#e8b878 100%)!important}
+/* expanded: sky header band on top, navy glass body below */
+body.expanded .full{position:relative}
+body.expanded .full::before{content:"";position:absolute;left:0;right:0;top:0;height:92px;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,#123a7a 0%,#2f6fbe 50%,#5d9bd6 82%,#d9b27a 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+body.expanded .full>*{position:relative;z-index:1}
+.pill{background:var(--d-fill)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(160,220,255,.12)!important;color:var(--d-t1)!important}
+.pill.on{background:linear-gradient(180deg,#5FD2F0,#3AA6E0)!important;color:#03202e!important;box-shadow:none!important}
+
+/* ===== 2026-12-04: expanded state fully opaque #081627 (designer), no backdrop blur; compact stays glassy ===== */
+body.expanded .full{background:#081627!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* popovers inside open state opaque too */
+.ov,.tip,.toast,.mbox{background:#081627!important}
